@@ -72,11 +72,20 @@ class BenchRunner:
                 "report": "/bench-report.html" if os.path.exists(self.out) else None}
 
 
+class _HTTPServer(ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        """A browser closing its connection mid-request is normal; report only real errors."""
+        import sys
+        if isinstance(sys.exc_info()[1], (ConnectionResetError, ConnectionAbortedError, BrokenPipeError)):
+            return
+        super().handle_error(request, client_address)
+
+
 class Server:
     def __init__(self, engine, host="127.0.0.1", port=7878):
         self.engine = engine
         self.token = secrets.token_urlsafe(18)
-        self.httpd = ThreadingHTTPServer((host, port), _handler(self))
+        self.httpd = _HTTPServer((host, port), _handler(self))
         self.httpd.daemon_threads = True
         self.port = self.httpd.server_address[1]
         self.url = f"http://127.0.0.1:{self.port}/"
