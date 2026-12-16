@@ -1,0 +1,40 @@
+{
+  "name": "Readers-writers, reader preference (first problem)",
+  "description": "A steady stream of readers keeps the writer waiting until the last reader leaves: writer starvation.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 2
+  },
+  "subsystems": {
+    "sync": {
+      "rwlock": "reader_pref"
+    }
+  },
+  "processes": [
+    {
+      "pid": "R1",
+      "arrival": 0,
+      "program": "rlock db; cpu 4; runlock db"
+    },
+    {
+      "pid": "R2",
+      "arrival": 2,
+      "program": "rlock db; cpu 4; runlock db"
+    },
+    {
+      "pid": "R3",
+      "arrival": 4,
+      "program": "rlock db; cpu 4; runlock db"
+    },
+    {
+      "pid": "R4",
+      "arrival": 6,
+      "program": "rlock db; cpu 4; runlock db"
+    },
+    {
+      "pid": "W",
+      "arrival": 1,
+      "program": "wlock db; cpu 3; wunlock db"
+    }
+  ]
+}

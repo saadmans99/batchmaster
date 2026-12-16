@@ -1,0 +1,58 @@
+{
+  "name": "Prevention: circular wait broken by a resource ordering (f0 < f1 < ... < f4)",
+  "description": "Every philosopher takes the lower-numbered fork first. A request out of order is rejected by the kernel.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 1
+  },
+  "subsystems": {
+    "deadlock": {
+      "resources": {
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1
+      },
+      "order": [
+        "f0",
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ]
+    }
+  },
+  "processes": [
+    {
+      "pid": "Ph0",
+      "arrival": 0,
+      "program": "cpu 1; request f0 1; request f1 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph1",
+      "arrival": 0,
+      "program": "cpu 1; request f1 1; request f2 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph2",
+      "arrival": 0,
+      "program": "cpu 1; request f2 1; request f3 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph3",
+      "arrival": 0,
+      "program": "cpu 1; request f3 1; request f4 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph4",
+      "arrival": 0,
+      "program": "cpu 1; request f0 1; request f4 1; cpu 2; release_all",
+      "repeat": 2
+    }
+  ]
+}

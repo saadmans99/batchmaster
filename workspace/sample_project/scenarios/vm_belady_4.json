@@ -1,0 +1,20 @@
+{
+  "name": "Belady's anomaly: FIFO with 4 frames",
+  "description": "Reference string 1 2 3 4 1 2 5 1 2 3 4 5. FIFO gets WORSE with 4 frames (10 faults) than with 3 (9 faults).",
+  "scheduler": "fcfs",
+  "subsystems": {
+    "vm": {
+      "size": 1024,
+      "page_size": 256,
+      "fault_ticks": 8,
+      "replacement": "fifo"
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "malloc 2048; access 256; access 512; access 768; access 1024; access 256; access 512; access 1280; access 256; access 512; access 768; access 1024; access 1280"
+    }
+  ]
+}

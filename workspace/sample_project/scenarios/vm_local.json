@@ -1,0 +1,30 @@
+{
+  "name": "Local replacement: a big-loop process next to a small-loop process (12 frames)",
+  "description": "P1 loops over 10 pages, P2 over 2. Local replacement caps P1 at 6 frames and it thrashes; global lets P1 take what P2 does not need.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 2
+  },
+  "subsystems": {
+    "vm": {
+      "size": 3072,
+      "page_size": 256,
+      "fault_ticks": 8,
+      "replacement": "lru",
+      "scope": "local",
+      "allocation": "equal"
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "malloc 2560; access 0; access 256; access 512; access 768; access 1024; access 1280; access 1536; access 1792; access 2048; access 2304; access 0; access 256; access 512; access 768; access 1024; access 1280; access 1536; access 1792; access 2048; access 2304; access 0; access 256; access 512; access 768; access 1024; access 1280; access 1536; access 1792; access 2048; access 2304; access 0; access 256; access 512; access 768; access 1024; access 1280; access 1536; access 1792; access 2048; access 2304; access 0; access 256; access 512; access 768; access 1024; access 1280; access 1536; access 1792; access 2048; access 2304; access 0; access 256; access 512; access 768; access 1024; access 1280; access 1536; access 1792; access 2048; access 2304"
+    },
+    {
+      "pid": "P2",
+      "arrival": 0,
+      "program": "malloc 512; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Same three processes, blocking semaphore lock",
+  "description": "Identical work to spinlock.json, but waiters sleep instead of spinning: no wasted CPU.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 2
+  },
+  "subsystems": {
+    "sync": {
+      "semaphores": {
+        "mutex": 1
+      }
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "wait mutex; csin cs; cpu 2; csout cs; signal mutex",
+      "repeat": 2
+    },
+    {
+      "pid": "P2",
+      "arrival": 0,
+      "program": "wait mutex; csin cs; cpu 2; csout cs; signal mutex",
+      "repeat": 2
+    },
+    {
+      "pid": "P3",
+      "arrival": 0,
+      "program": "wait mutex; csin cs; cpu 2; csout cs; signal mutex",
+      "repeat": 2
+    }
+  ]
+}

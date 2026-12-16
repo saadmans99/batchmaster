@@ -1,0 +1,40 @@
+{
+  "name": "Bounded buffer with semaphores (capacity 3)",
+  "description": "empty counts free slots, full counts items, mutex guards the buffer. items must stay within 0..3.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 6
+  },
+  "subsystems": {
+    "sync": {
+      "semaphores": {
+        "empty": 3,
+        "full": 0,
+        "mutex": 1
+      },
+      "variables": {
+        "items": 0
+      },
+      "limits": {
+        "items": [
+          0,
+          3
+        ]
+      }
+    }
+  },
+  "processes": [
+    {
+      "pid": "Producer",
+      "arrival": 0,
+      "program": "wait empty; wait mutex; load items; add 1; store items; signal mutex; signal full",
+      "repeat": 8
+    },
+    {
+      "pid": "Consumer",
+      "arrival": 0,
+      "program": "wait full; wait mutex; load items; add -1; store items; signal mutex; signal empty; cpu 8",
+      "repeat": 8
+    }
+  ]
+}

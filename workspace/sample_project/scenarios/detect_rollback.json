@@ -1,0 +1,66 @@
+{
+  "name": "Classic detection example, recovery: rollback",
+  "description": "Recovery by resource preemption: the victim loses its resources and restarts from the beginning.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 1
+  },
+  "subsystems": {
+    "deadlock": {
+      "resources": {
+        "A": 7,
+        "B": 2,
+        "C": 6
+      },
+      "allocation": {
+        "P0": {
+          "B": 1
+        },
+        "P1": {
+          "A": 2
+        },
+        "P2": {
+          "A": 3,
+          "C": 3
+        },
+        "P3": {
+          "A": 2,
+          "B": 1,
+          "C": 1
+        },
+        "P4": {
+          "C": 2
+        }
+      },
+      "detect": "on_block",
+      "recovery": "rollback"
+    }
+  },
+  "processes": [
+    {
+      "pid": "P0",
+      "arrival": 0,
+      "program": "cpu 2; release_all"
+    },
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "request_all A 2 C 2; cpu 2; release_all"
+    },
+    {
+      "pid": "P2",
+      "arrival": 0,
+      "program": "request C 1; cpu 2; release_all"
+    },
+    {
+      "pid": "P3",
+      "arrival": 0,
+      "program": "request A 1; cpu 2; release_all"
+    },
+    {
+      "pid": "P4",
+      "arrival": 0,
+      "program": "request C 2; cpu 2; release_all"
+    }
+  ]
+}

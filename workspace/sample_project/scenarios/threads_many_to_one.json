@@ -1,0 +1,13 @@
+{
+  "name": "Threads, many-to-one model: one kernel thread, so a blocking call stops everything",
+  "description": "The same work executed by a single kernel entity: each thread's I/O wait blocks all the others.",
+  "scheduler": "fcfs",
+  "processes": [
+    {
+      "pid": "main",
+      "arrival": 0,
+      "priority": 0,
+      "program": "cpu 3; io 12 net1; cpu 2; cpu 3; io 12 net2; cpu 2; cpu 3; io 12 net3; cpu 2"
+    }
+  ]
+}

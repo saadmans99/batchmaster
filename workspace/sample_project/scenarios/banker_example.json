@@ -1,0 +1,92 @@
+{
+  "name": "Classic Banker's example (A=10, B=5, C=7)",
+  "description": "Initial state is the classic safe state <P1,P3,P4,P0,P2>. P1's (1,0,2) is granted, P4's (3,3,0) must wait (not available), P0's (0,2,0) is held back as unsafe.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 2
+  },
+  "subsystems": {
+    "deadlock": {
+      "resources": {
+        "A": 10,
+        "B": 5,
+        "C": 7
+      },
+      "mode": "banker",
+      "allocation": {
+        "P0": {
+          "B": 1
+        },
+        "P1": {
+          "A": 2
+        },
+        "P2": {
+          "A": 3,
+          "C": 2
+        },
+        "P3": {
+          "A": 2,
+          "B": 1,
+          "C": 1
+        },
+        "P4": {
+          "C": 2
+        }
+      },
+      "max": {
+        "P0": {
+          "A": 7,
+          "B": 5,
+          "C": 3
+        },
+        "P1": {
+          "A": 3,
+          "B": 2,
+          "C": 2
+        },
+        "P2": {
+          "A": 9,
+          "B": 0,
+          "C": 2
+        },
+        "P3": {
+          "A": 2,
+          "B": 2,
+          "C": 2
+        },
+        "P4": {
+          "A": 4,
+          "B": 3,
+          "C": 3
+        }
+      }
+    }
+  },
+  "processes": [
+    {
+      "pid": "P0",
+      "arrival": 2,
+      "program": "request B 2; cpu 2; release_all"
+    },
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "request_all A 1 C 2; cpu 2; release_all"
+    },
+    {
+      "pid": "P2",
+      "arrival": 3,
+      "program": "cpu 3; release_all"
+    },
+    {
+      "pid": "P3",
+      "arrival": 3,
+      "program": "cpu 3; release_all"
+    },
+    {
+      "pid": "P4",
+      "arrival": 1,
+      "program": "request_all A 3 B 3; cpu 2; release_all"
+    }
+  ]
+}

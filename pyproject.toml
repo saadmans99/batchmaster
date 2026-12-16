@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "batchmaster"
+version = "1.0.0"
+description = "Job orchestration server: scheduling policies, deadlock-free resource sharing, memory limits, crash recovery"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["psutil>=5.9"]
+
+[project.scripts]
+batchmaster = "batchmaster.cli:main"
+
+[tool.setuptools]
+packages = ["batchmaster", "batchmaster.policies", "batchmaster.deadlock"]
+
+[tool.setuptools.package-data]
+batchmaster = ["web/*"]

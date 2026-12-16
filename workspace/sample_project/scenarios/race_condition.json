@@ -1,0 +1,29 @@
+{
+  "name": "Race condition: two processes do counter++ 5 times each, no protection",
+  "description": "Expected final counter = 10. Preemption between load and store loses updates; csin/csout probes flag the overlap.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 2
+  },
+  "subsystems": {
+    "sync": {
+      "variables": {
+        "counter": 0
+      }
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "csin c; load counter; add 1; store counter; csout c",
+      "repeat": 5
+    },
+    {
+      "pid": "P2",
+      "arrival": 0,
+      "program": "csin c; load counter; add 1; store counter; csout c",
+      "repeat": 5
+    }
+  ]
+}

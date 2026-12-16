@@ -1,0 +1,47 @@
+{
+  "name": "External fragmentation: 400 bytes free, but no hole fits F's 220",
+  "description": "B and D finish and leave holes of 150, 100 and 150 bytes. F needs 220 contiguous bytes, so it must wait for A, C or E.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 1
+  },
+  "subsystems": {
+    "memory": {
+      "mode": "contiguous",
+      "size": 1000,
+      "fit": "first"
+    }
+  },
+  "processes": [
+    {
+      "pid": "A",
+      "arrival": 0,
+      "program": "malloc 250; cpu 60; mfree"
+    },
+    {
+      "pid": "B",
+      "arrival": 0,
+      "program": "malloc 150; cpu 4; mfree"
+    },
+    {
+      "pid": "C",
+      "arrival": 0,
+      "program": "malloc 200; cpu 60; mfree"
+    },
+    {
+      "pid": "D",
+      "arrival": 0,
+      "program": "malloc 100; cpu 4; mfree"
+    },
+    {
+      "pid": "E",
+      "arrival": 0,
+      "program": "malloc 150; cpu 60; mfree"
+    },
+    {
+      "pid": "F",
+      "arrival": 0,
+      "program": "cpu 40; malloc 220; cpu 5; mfree"
+    }
+  ]
+}

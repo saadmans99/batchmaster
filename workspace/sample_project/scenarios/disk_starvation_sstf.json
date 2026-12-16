@@ -1,0 +1,42 @@
+{
+  "name": "Starvation test, SSTF: one request for cylinder 190 among a busy stream near cylinder 50",
+  "description": "SSTF keeps choosing the nearby requests and the far one waits until the stream dries up; SCAN and FCFS bound the wait.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 1
+  },
+  "subsystems": {
+    "disk": {
+      "cylinders": 200,
+      "policy": "sstf",
+      "head": 50,
+      "seek_div": 10,
+      "transfer": 1
+    }
+  },
+  "processes": [
+    {
+      "pid": "FAR",
+      "arrival": 6,
+      "program": "diskio 190"
+    },
+    {
+      "pid": "NEAR0",
+      "arrival": 0,
+      "program": "diskio 50; diskio 52; diskio 48; diskio 51",
+      "repeat": 6
+    },
+    {
+      "pid": "NEAR1",
+      "arrival": 0,
+      "program": "diskio 50; diskio 52; diskio 48; diskio 51",
+      "repeat": 6
+    },
+    {
+      "pid": "NEAR2",
+      "arrival": 0,
+      "program": "diskio 50; diskio 52; diskio 48; diskio 51",
+      "repeat": 6
+    }
+  ]
+}

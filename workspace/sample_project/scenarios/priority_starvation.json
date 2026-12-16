@@ -1,0 +1,76 @@
+{
+  "name": "Priority scheduling, no aging: one low-priority job against a stream of high-priority ones",
+  "description": "Without aging the low-priority job L waits until every high-priority job is done.",
+  "scheduler": {
+    "name": "priority",
+    "aging": 0
+  },
+  "processes": [
+    {
+      "pid": "L",
+      "arrival": 1,
+      "priority": 9,
+      "program": "cpu 5"
+    },
+    {
+      "pid": "H1",
+      "arrival": 1,
+      "priority": 1,
+      "program": "cpu 3"
+    },
+    {
+      "pid": "H2",
+      "arrival": 4,
+      "priority": 1,
+      "program": "cpu 3"
+    },
+    {
+      "pid": "H3",
+      "arrival": 7,
+      "priority": 1,
+      "program": "cpu 3"
+    },
+    {
+      "pid": "H4",
+      "arrival": 10,
+      "priority": 1,
+      "program": "cpu 3"
+    },
+    {
+      "pid": "H5",
+      "arrival": 13,
+      "priority": 1,
+      "program": "cpu 3"
+    },
+    {
+      "pid": "H6",
+      "arrival": 16,
+      "priority": 1,
+      "program": "cpu 3"
+    },
+    {
+      "pid": "H7",
+      "arrival": 19,
+      "priority": 1,
+      "program": "cpu 3"
+    },
+    {
+      "pid": "H8",
+      "arrival": 22,
+      "priority": 1,
+      "program": "cpu 3"
+    },
+    {
+      "pid": "H9",
+      "arrival": 25,
+      "priority": 1,
+      "program": "cpu 3"
+    },
+    {
+      "pid": "H10",
+      "arrival": 28,
+      "priority": 1,
+      "program": "cpu 3"
+    }
+  ]
+}

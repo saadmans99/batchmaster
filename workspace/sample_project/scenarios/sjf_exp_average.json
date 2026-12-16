@@ -1,0 +1,24 @@
+{
+  "name": "SJF with exponential-average burst prediction (the classic example)",
+  "description": "Measured CPU bursts 6 4 6 4 13 13 13 with alpha = 0.5 and tau0 = 10 give predictions 10, 8, 6, 6, 5, 9, 11 (and 12 next).",
+  "scheduler": {
+    "name": "sjf",
+    "predict": "exp",
+    "alpha": 0.5,
+    "tau0": 10
+  },
+  "processes": [
+    {
+      "pid": "P",
+      "arrival": 0,
+      "priority": 0,
+      "program": "cpu 6; io 1 disk; cpu 4; io 1 disk; cpu 6; io 1 disk; cpu 4; io 1 disk; cpu 13; io 1 disk; cpu 13; io 1 disk; cpu 13"
+    },
+    {
+      "pid": "Q",
+      "arrival": 1,
+      "priority": 0,
+      "program": "cpu 9; io 2 disk; cpu 9"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "Protection: owner / group / other permission bits",
+  "description": "alice makes a private file and a group-readable one; bob (not in her group) and carol (in it) try to read them.",
+  "scheduler": "fcfs",
+  "subsystems": {
+    "fs": {
+      "blocks": 128,
+      "method": "indexed",
+      "users": {
+        "alice": "alice",
+        "bob": "bob",
+        "carol": "carol"
+      },
+      "groups": {
+        "alice": [
+          "staff"
+        ],
+        "bob": [
+          "guests"
+        ],
+        "carol": [
+          "staff"
+        ]
+      },
+      "preload": [
+        {
+          "op": "mkdir",
+          "path": "/home"
+        },
+        {
+          "op": "chmod",
+          "path": "/home",
+          "mode": "777"
+        },
+        {
+          "op": "mkdir",
+          "path": "/home/alice",
+          "user": "alice"
+        }
+      ]
+    }
+  },
+  "processes": [
+    {
+      "pid": "alice",
+      "arrival": 0,
+      "program": "fcreate /home/alice/secret 600; fchmod /home/alice/secret 600; fcreate /home/alice/team 600; fchmod /home/alice/team 640; fread /home/alice/secret"
+    },
+    {
+      "pid": "bob",
+      "arrival": 40,
+      "program": "fread /home/alice/secret; fread /home/alice/team"
+    },
+    {
+      "pid": "carol",
+      "arrival": 60,
+      "program": "fread /home/alice/secret; fread /home/alice/team"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Protection: invalid page and write to a read-only page",
+  "description": "P1 touches a page that does not exist, P2 writes to a read-only page. The OS traps both and kills the offender; P3 is fine.",
+  "scheduler": "fcfs",
+  "subsystems": {
+    "memory": {
+      "mode": "paging",
+      "size": 4096,
+      "page_size": 256,
+      "tlb": {
+        "size": 4
+      }
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "malloc 512; access 100; access 5000; access 200"
+    },
+    {
+      "pid": "P2",
+      "arrival": 0,
+      "program": "malloc 512 ro; access 10; access 20 w; access 30"
+    },
+    {
+      "pid": "P3",
+      "arrival": 0,
+      "program": "malloc 512; access 10 w; access 20"
+    }
+  ]
+}

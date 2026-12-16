@@ -1,0 +1,39 @@
+{
+  "name": "Bounded buffer WITHOUT the 'empty' semaphore (overflows)",
+  "description": "Producer never waits for a free slot, so items exceeds the capacity of 3 and a limit violation is reported.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 6
+  },
+  "subsystems": {
+    "sync": {
+      "semaphores": {
+        "full": 0,
+        "mutex": 1
+      },
+      "variables": {
+        "items": 0
+      },
+      "limits": {
+        "items": [
+          0,
+          3
+        ]
+      }
+    }
+  },
+  "processes": [
+    {
+      "pid": "Producer",
+      "arrival": 0,
+      "program": "wait mutex; load items; add 1; store items; signal mutex; signal full",
+      "repeat": 8
+    },
+    {
+      "pid": "Consumer",
+      "arrival": 0,
+      "program": "wait full; wait mutex; load items; add -1; store items; signal mutex; cpu 8",
+      "repeat": 8
+    }
+  ]
+}

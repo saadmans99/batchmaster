@@ -1,0 +1,90 @@
+{
+  "about": "A data pipeline: download, then two transforms, then a report. 'flaky-upload' fails once and is retried; 'leaky-cache' leaks memory and is killed at its 200 MB limit.",
+  "requires": {
+    "slots": 3
+  },
+  "jobs": [
+    {
+      "name": "download",
+      "cmd": [
+        "{python}",
+        "{here}/work.py",
+        "--cpu",
+        "1.5",
+        "--label",
+        "download"
+      ],
+      "priority": 3
+    },
+    {
+      "name": "transform-a",
+      "after": [
+        "download"
+      ],
+      "cmd": [
+        "{python}",
+        "{here}/work.py",
+        "--cpu",
+        "2",
+        "--mem",
+        "120",
+        "--label",
+        "transform-a"
+      ],
+      "mem_mb": 300
+    },
+    {
+      "name": "transform-b",
+      "after": [
+        "download"
+      ],
+      "cmd": [
+        "{python}",
+        "{here}/work.py",
+        "--cpu",
+        "1.5",
+        "--label",
+        "transform-b"
+      ]
+    },
+    {
+      "name": "report",
+      "after": [
+        "transform-a",
+        "transform-b"
+      ],
+      "cmd": [
+        "{python}",
+        "{here}/work.py",
+        "--cpu",
+        "0.8",
+        "--label",
+        "report"
+      ],
+      "priority": 1
+    },
+    {
+      "name": "flaky-upload",
+      "retries": 2,
+      "cmd": [
+        "{python}",
+        "{here}/flaky.py",
+        "{here}/.flaky-state"
+      ]
+    },
+    {
+      "name": "leaky-cache",
+      "mem_mb": 200,
+      "cmd": [
+        "{python}",
+        "{here}/work.py",
+        "--cpu",
+        "6",
+        "--leak",
+        "150",
+        "--label",
+        "leaky-cache"
+      ]
+    }
+  ]
+}

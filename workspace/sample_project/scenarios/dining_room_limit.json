@@ -1,0 +1,52 @@
+{
+  "name": "Dining philosophers fixed: at most 4 at the table",
+  "description": "A 'room' semaphore with 4 permits guarantees someone can always get both forks.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 1
+  },
+  "subsystems": {
+    "sync": {
+      "semaphores": {
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1,
+        "room": 4
+      }
+    }
+  },
+  "processes": [
+    {
+      "pid": "Ph0",
+      "arrival": 0,
+      "program": "cpu 1; wait room; wait f0; wait f1; cpu 2; signal f0; signal f1; signal room",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph1",
+      "arrival": 0,
+      "program": "cpu 1; wait room; wait f1; wait f2; cpu 2; signal f1; signal f2; signal room",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph2",
+      "arrival": 0,
+      "program": "cpu 1; wait room; wait f2; wait f3; cpu 2; signal f2; signal f3; signal room",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph3",
+      "arrival": 0,
+      "program": "cpu 1; wait room; wait f3; wait f4; cpu 2; signal f3; signal f4; signal room",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph4",
+      "arrival": 0,
+      "program": "cpu 1; wait room; wait f4; wait f0; cpu 2; signal f4; signal f0; signal room",
+      "repeat": 2
+    }
+  ]
+}

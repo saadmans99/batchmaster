@@ -1,0 +1,29 @@
+{
+  "name": "Frame allocation: proportional",
+  "description": "A big process (8 pages) and a small one (2 pages) share 10 frames. Equal gives each 5; proportional gives 8 and 2.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 2
+  },
+  "subsystems": {
+    "vm": {
+      "size": 2560,
+      "page_size": 256,
+      "fault_ticks": 8,
+      "replacement": "lru",
+      "allocation": "proportional"
+    }
+  },
+  "processes": [
+    {
+      "pid": "Big",
+      "arrival": 0,
+      "program": "malloc 2048; access 0; access 256; access 512; access 768; access 1024; access 1280; access 1536; access 1792; access 0; access 256; access 512; access 768; access 1024; access 1280; access 1536; access 1792; access 0; access 256; access 512; access 768; access 1024; access 1280; access 1536; access 1792; access 0; access 256; access 512; access 768; access 1024; access 1280; access 1536; access 1792; access 0; access 256; access 512; access 768; access 1024; access 1280; access 1536; access 1792; access 0; access 256; access 512; access 768; access 1024; access 1280; access 1536; access 1792"
+    },
+    {
+      "pid": "Small",
+      "arrival": 0,
+      "program": "malloc 512; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256; access 0; access 256"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Same workload with compaction",
+  "description": "Memory is squeezed together (data is moved) so F's request fits at once.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 1
+  },
+  "subsystems": {
+    "memory": {
+      "mode": "contiguous",
+      "size": 1000,
+      "fit": "first",
+      "compaction": true
+    }
+  },
+  "processes": [
+    {
+      "pid": "A",
+      "arrival": 0,
+      "program": "malloc 250; cpu 60; mfree"
+    },
+    {
+      "pid": "B",
+      "arrival": 0,
+      "program": "malloc 150; cpu 4; mfree"
+    },
+    {
+      "pid": "C",
+      "arrival": 0,
+      "program": "malloc 200; cpu 60; mfree"
+    },
+    {
+      "pid": "D",
+      "arrival": 0,
+      "program": "malloc 100; cpu 4; mfree"
+    },
+    {
+      "pid": "E",
+      "arrival": 0,
+      "program": "malloc 150; cpu 60; mfree"
+    },
+    {
+      "pid": "F",
+      "arrival": 0,
+      "program": "cpu 40; malloc 220; cpu 5; mfree"
+    }
+  ]
+}

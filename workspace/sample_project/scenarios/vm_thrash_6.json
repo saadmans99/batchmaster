@@ -1,0 +1,49 @@
+{
+  "name": "Multiprogramming level 6: each process loops over 6 pages, 24 frames shared",
+  "description": "Each process needs 6 frames. With 3 processes everyone fits; with 6 each gets 4 frames, every access faults and the CPU sits idle (thrashing).",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 2
+  },
+  "subsystems": {
+    "vm": {
+      "size": 6144,
+      "page_size": 256,
+      "fault_ticks": 8,
+      "replacement": "lru",
+      "allocation": "equal"
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "malloc 1536; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280"
+    },
+    {
+      "pid": "P2",
+      "arrival": 0,
+      "program": "malloc 1536; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280"
+    },
+    {
+      "pid": "P3",
+      "arrival": 0,
+      "program": "malloc 1536; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280"
+    },
+    {
+      "pid": "P4",
+      "arrival": 0,
+      "program": "malloc 1536; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280"
+    },
+    {
+      "pid": "P5",
+      "arrival": 0,
+      "program": "malloc 1536; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280"
+    },
+    {
+      "pid": "P6",
+      "arrival": 0,
+      "program": "malloc 1536; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280; access 0; access 256; access 512; access 768; access 1024; access 1280"
+    }
+  ]
+}

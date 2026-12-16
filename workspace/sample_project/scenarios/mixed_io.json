@@ -1,0 +1,11 @@
+{
+  "name": "Mixed CPU / I-O workload",
+  "description": "Two I/O-bound jobs and one CPU hog sharing one disk; shows idle gaps and MLFQ vs RR behaviour.",
+  "scheduler": {"name": "mlfq", "quanta": [3, 6]},
+  "context_switch": 1,
+  "processes": [
+    {"pid": "A", "arrival": 0, "program": "cpu 2; io 4 disk; cpu 2; io 3 disk; cpu 1"},
+    {"pid": "B", "arrival": 1, "program": "cpu 3; io 2 disk; cpu 3"},
+    {"pid": "HOG", "arrival": 0, "program": "cpu 14"}
+  ]
+}

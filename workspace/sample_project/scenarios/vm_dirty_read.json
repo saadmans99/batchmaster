@@ -1,0 +1,20 @@
+{
+  "name": "Dirty pages: read loop over 5 pages with 3 frames",
+  "description": "Read-only: evicted pages are simply dropped.",
+  "scheduler": "fcfs",
+  "subsystems": {
+    "vm": {
+      "size": 768,
+      "page_size": 256,
+      "fault_ticks": 8,
+      "replacement": "lru"
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "malloc 1536; access 0; access 256; access 512; access 768; access 1024; access 0; access 256; access 512; access 768; access 1024; access 0; access 256; access 512; access 768; access 1024; access 0; access 256; access 512; access 768; access 1024; access 0; access 256; access 512; access 768; access 1024"
+    }
+  ]
+}

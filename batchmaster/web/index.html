@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="bm-token" content="{{TOKEN}}">
+<title>Batchmaster</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">▦</span> Batchmaster <span id="conn" class="conn">connecting…</span></div>
+  <div class="controls">
+    <label>Policy
+      <select id="policy-name" aria-label="scheduling policy"></select>
+      <input id="policy-opts" placeholder="options" size="15" aria-label="policy options">
+      <button id="policy-apply">Apply</button>
+    </label>
+    <label>Deadlock
+      <select id="dl-mode" aria-label="deadlock handling">
+        <option value="none">none (ignore)</option>
+        <option value="avoid">avoid (Banker's)</option>
+        <option value="detect">detect + recover</option>
+      </select>
+    </label>
+    <button id="theme" class="ghost" title="switch light / dark">◐ Auto</button>
+    <span id="uptime" class="muted"></span>
+  </div>
+</header>
+
+<main>
+  <div id="msg" class="msg-bar" hidden><span id="msg-text"></span><button id="msg-close" class="ghost" aria-label="close message">✕</button></div>
+  <section id="banner" class="banner" hidden></section>
+
+  <section id="actions" class="card">
+    <h2>Get started <span class="muted">load a demo, or submit your own job below</span></h2>
+    <div id="demos" class="demos"></div>
+    <div class="action-row">
+      <button class="ghost" id="upload-btn" title="submit every job in a JSON batch file">⇪ Upload batch file…</button>
+      <input type="file" id="upload" accept=".json,application/json" hidden>
+      <button class="ghost" id="check-dl">⟳ Check for deadlock</button>
+      <button class="ghost" id="clear">⌫ Clear finished jobs</button>
+      <button class="ghost" id="bench-btn">▤ Run benchmark</button>
+      <button class="ghost danger" id="stop">■ Stop server</button>
+    </div>
+    <div id="bench" class="bench" hidden></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card" id="slots-card">
+      <h2>Worker slots <span id="slots-sub" class="muted"></span></h2>
+      <div id="slots" class="slots"></div>
+    </div>
+    <div class="card" id="resources-card">
+      <h2>Resources <span class="muted" id="res-sub"></span></h2>
+      <div id="resources"></div>
+      <div id="graph-wrap" hidden>
+        <h3>Wait-for graph</h3>
+        <svg id="graph" viewBox="0 0 360 220" role="img" aria-label="wait-for graph"></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="queue-card">
+    <h2>Ready queue <span class="muted">in the order the policy will pick them</span></h2>
+    <p id="policy-doc" class="policy-doc"></p>
+    <div id="queue" class="queue"></div>
+    <div id="groups" class="groups"></div>
+  </section>
+
+  <section class="card" id="timeline-card">
+    <h2>Timeline <span class="muted">one row per worker slot; each block is a job running</span></h2>
+    <div id="timeline-wrap"><svg id="timeline" role="img" aria-label="timeline of slots"></svg></div>
+  </section>
+
+  <section id="metrics" class="tiles"></section>
+
+  <section class="grid-2 wide-left">
+    <div class="card" id="jobs-card">
+      <h2>Jobs <span class="muted small">click a name for details and output</span>
+        <label class="muted small push"><input type="checkbox" id="show-finished" checked> show finished</label></h2>
+      <div class="table-wrap"><table id="jobs"><thead><tr>
+        <th>#</th><th>Name</th><th>State</th><th>Pri</th><th>Stage</th><th>Run</th><th>Wait</th><th>Resp.</th><th>Turnaround</th><th>Holds</th><th>Note</th><th></th>
+      </tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="side">
+      <div class="card" id="submit-card">
+        <h2>Submit a job</h2>
+        <div class="presets-wrap">
+          <h3>Preset jobs <span class="muted small">click one to fill in the form, then Submit</span></h3>
+          <div id="presets" class="presets"></div>
+        </div>
+        <form id="submit">
+          <label>Command <input name="cmd" required placeholder="python demos\work.py --cpu 3"></label>
+          <div class="row">
+            <label>Name <input name="name" placeholder="optional"></label>
+            <label>Priority <input name="priority" type="number" value="5" title="lower = more urgent"></label>
+            <label>Copies <input name="copies" type="number" value="1" min="1" max="50"></label>
+          </div>
+          <div class="row">
+            <label>Estimate (s) <input name="estimate" type="number" step="0.1" min="0"></label>
+            <label>Memory (MB) <input name="mem_mb" type="number" min="0" title="reserved, and the job is killed if it uses more"></label>
+          </div>
+          <div class="row">
+            <label>Needs <input name="needs" placeholder="gpu=1, db=1"></label>
+            <label>After job ids <input name="after" placeholder="3, 4"></label>
+          </div>
+          <div class="row">
+            <label>Retries <input name="retries" type="number" min="0" value="0"></label>
+            <label>Timeout (s) <input name="timeout" type="number" min="0" step="0.1"></label>
+          </div>
+          <label>Working folder <input name="cwd" placeholder="the Batchmaster folder"></label>
+          <button type="submit">Submit</button>
+          <p id="submit-msg" class="form-msg" role="status"></p>
+        </form>
+      </div>
+      <div class="card" id="settings-card">
+        <h2>Settings</h2>
+        <div class="row setting">
+          <label>Worker slots <input id="slots-n" type="number" min="1" max="64"></label>
+          <button id="slots-apply" class="ghost">Apply</button>
+        </div>
+        <h3>Resources</h3>
+        <table class="res-edit"><thead><tr><th>Name</th><th>Total</th><th>In use</th></tr></thead><tbody id="res-edit"></tbody></table>
+        <div class="row setting">
+          <label>Add / change <input id="res-name" placeholder="name, e.g. printer"></label>
+          <label>Amount <input id="res-amount" type="number" min="0" value="1"></label>
+          <button id="res-apply" class="ghost">Set</button>
+        </div>
+        <p class="muted small">Amount 0 removes a resource. ram_mb is the memory pool jobs reserve from.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="events-card">
+    <h2>Events <span class="muted">every decision as it happens</span></h2>
+    <ol id="events" class="events"></ol>
+  </section>
+</main>
+
+<dialog id="job-dlg">
+  <div class="dlg-head"><strong id="job-title"></strong><span id="job-actions" class="actions"></span><button id="job-close" class="ghost" aria-label="close">✕</button></div>
+  <div class="dlg-body">
+    <dl id="job-fields" class="fields"></dl>
+    <div id="job-stages"></div>
+    <h3>Output</h3>
+    <pre id="log-text"></pre>
+  </div>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>

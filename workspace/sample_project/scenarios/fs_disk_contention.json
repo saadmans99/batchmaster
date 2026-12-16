@@ -1,0 +1,170 @@
+{
+  "name": "Four processes read different files on one disk",
+  "description": "Files are spread over the disk; with several processes waiting, the disk policy changes total head movement and waiting.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 1
+  },
+  "subsystems": {
+    "fs": {
+      "blocks": 256,
+      "method": "contiguous",
+      "preload": [
+        {
+          "op": "mkdir",
+          "path": "/d"
+        },
+        {
+          "op": "create",
+          "path": "/d/f0",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f1",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f2",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f3",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f4",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f5",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f6",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f7",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f8",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f9",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f10",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f11",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f12",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f13",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f14",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f15",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f16",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f17",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f18",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f19",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f20",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f21",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f22",
+          "bytes": 4096
+        },
+        {
+          "op": "create",
+          "path": "/d/f23",
+          "bytes": 4096
+        }
+      ],
+      "blocks_per_cylinder": 4
+    },
+    "disk": {
+      "cylinders": 64,
+      "policy": "sstf",
+      "head": 0,
+      "seek_div": 4,
+      "transfer": 1
+    }
+  },
+  "processes": [
+    {
+      "pid": "R0",
+      "arrival": 0,
+      "program": "fread /d/f0; fread /d/f5; fread /d/f10; fread /d/f15; fread /d/f20; fread /d/f1"
+    },
+    {
+      "pid": "R1",
+      "arrival": 0,
+      "program": "fread /d/f6; fread /d/f11; fread /d/f16; fread /d/f21; fread /d/f2; fread /d/f7"
+    },
+    {
+      "pid": "R2",
+      "arrival": 0,
+      "program": "fread /d/f12; fread /d/f17; fread /d/f22; fread /d/f3; fread /d/f8; fread /d/f13"
+    },
+    {
+      "pid": "R3",
+      "arrival": 0,
+      "program": "fread /d/f18; fread /d/f23; fread /d/f4; fread /d/f9; fread /d/f14; fread /d/f19"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Memory pressure: the third process waits for memory",
+  "description": "400 bytes of memory, three 200-byte jobs. C blocks inside malloc until A or B exits.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 1
+  },
+  "subsystems": {
+    "memory": {
+      "mode": "contiguous",
+      "size": 400
+    }
+  },
+  "processes": [
+    {
+      "pid": "A",
+      "arrival": 0,
+      "program": "malloc 200; cpu 6; mfree"
+    },
+    {
+      "pid": "B",
+      "arrival": 0,
+      "program": "malloc 200; cpu 9; mfree"
+    },
+    {
+      "pid": "C",
+      "arrival": 0,
+      "program": "malloc 200; cpu 3; mfree"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Page replacement, CLOCK: the classic reference string with 3 frames",
+  "description": "Reference string 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1. Second-chance clock.",
+  "scheduler": "fcfs",
+  "subsystems": {
+    "vm": {
+      "size": 768,
+      "page_size": 256,
+      "fault_ticks": 8,
+      "replacement": "clock"
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "malloc 2048; access 1792; access 0; access 256; access 512; access 0; access 768; access 0; access 1024; access 512; access 768; access 0; access 768; access 512; access 256; access 512; access 0; access 256; access 1792; access 0; access 256"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "Prevention: no hold-and-wait (request both forks atomically)",
+  "description": "request_all takes both forks or neither, so nobody ever holds one while waiting for the other.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 1
+  },
+  "subsystems": {
+    "deadlock": {
+      "resources": {
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1
+      }
+    }
+  },
+  "processes": [
+    {
+      "pid": "Ph0",
+      "arrival": 0,
+      "program": "cpu 1; request_all f0 1 f1 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph1",
+      "arrival": 0,
+      "program": "cpu 1; request_all f1 1 f2 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph2",
+      "arrival": 0,
+      "program": "cpu 1; request_all f2 1 f3 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph3",
+      "arrival": 0,
+      "program": "cpu 1; request_all f3 1 f4 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph4",
+      "arrival": 0,
+      "program": "cpu 1; request_all f4 1 f0 1; cpu 2; release_all",
+      "repeat": 2
+    }
+  ]
+}

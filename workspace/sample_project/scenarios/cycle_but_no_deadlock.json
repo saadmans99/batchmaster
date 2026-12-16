@@ -1,0 +1,34 @@
+{
+  "name": "A cycle in the resource-allocation graph, but no deadlock",
+  "description": "R has two instances. P1 and P2 form a cycle, but P3 holds the other R unit and will release it, so everyone finishes.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 1
+  },
+  "subsystems": {
+    "deadlock": {
+      "resources": {
+        "R": 2,
+        "S": 1
+      },
+      "detect": "on_block"
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "request R 1; cpu 1; request S 1; cpu 1; release_all"
+    },
+    {
+      "pid": "P2",
+      "arrival": 0,
+      "program": "request S 1; cpu 1; request R 1; cpu 1; release_all"
+    },
+    {
+      "pid": "P3",
+      "arrival": 0,
+      "program": "request R 1; cpu 6; release_all"
+    }
+  ]
+}

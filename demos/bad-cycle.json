@@ -1,0 +1,8 @@
+{
+  "about": "Deliberately broken: a waits for c, c for b, b for a. The server rejects the whole batch and names the cycle; nothing is queued.",
+  "jobs": [
+    {"name": "a", "after": ["c"], "cmd": ["{python}", "{here}/work.py", "--cpu", "0.5"]},
+    {"name": "b", "after": ["a"], "cmd": ["{python}", "{here}/work.py", "--cpu", "0.5"]},
+    {"name": "c", "after": ["b"], "cmd": ["{python}", "{here}/work.py", "--cpu", "0.5"]}
+  ]
+}

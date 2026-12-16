@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+bench-report.html
+bench-report.json
+demos/.flaky-state
+workspace/output/*
+!workspace/output/README.txt

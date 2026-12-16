@@ -1,0 +1,13 @@
+{
+  "name": "Threads, one-to-one model: three kernel threads overlap their I/O",
+  "description": "main spawns three threads, each computes, waits 12 ticks on its own device, computes again. While one waits the others run.",
+  "scheduler": "fcfs",
+  "processes": [
+    {
+      "pid": "main",
+      "arrival": 0,
+      "priority": 0,
+      "program": "spawn T1 cpu 3 | io 12 net1 | cpu 2; spawn T2 cpu 3 | io 12 net2 | cpu 2; spawn T3 cpu 3 | io 12 net3 | cpu 2; join T1; join T2; join T3"
+    }
+  ]
+}

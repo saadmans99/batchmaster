@@ -1,0 +1,53 @@
+{
+  "name": "Detection + recovery: the naive philosophers, rescued by rollback",
+  "description": "The detector finds the 5-process circular wait; recovery rolls the cheapest victim back so the others can eat.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 1
+  },
+  "subsystems": {
+    "deadlock": {
+      "resources": {
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1
+      },
+      "detect": "on_block",
+      "recovery": "rollback"
+    }
+  },
+  "processes": [
+    {
+      "pid": "Ph0",
+      "arrival": 0,
+      "program": "cpu 1; request f0 1; request f1 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph1",
+      "arrival": 0,
+      "program": "cpu 1; request f1 1; request f2 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph2",
+      "arrival": 0,
+      "program": "cpu 1; request f2 1; request f3 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph3",
+      "arrival": 0,
+      "program": "cpu 1; request f3 1; request f4 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph4",
+      "arrival": 0,
+      "program": "cpu 1; request f4 1; request f0 1; cpu 2; release_all",
+      "repeat": 2
+    }
+  ]
+}

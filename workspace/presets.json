@@ -1,0 +1,43 @@
+{
+  "about": "Ready-made real jobs for the dashboard's 'Preset jobs' buttons. Clicking one fills the Submit form; nothing runs until you click Submit. {workspace} is this folder. Each preset's 'requires' adds the slots / resources it needs.",
+  "presets": [
+    {"name": "sales-report", "title": "Sales report",
+     "about": "Reads 150,000 sales records and writes output\\sales-report.html (CPU work, about 5 s).",
+     "job": {"name": "sales-report", "cmd": "python tools\\sales_report.py --passes 120", "cwd": "{workspace}", "priority": 3, "estimate": 5}},
+
+    {"name": "render", "title": "Render image (4 processes)",
+     "about": "Draws a fractal with 4 worker processes into output\\mandelbrot.bmp (about 12 s). Pausing it suspends every worker.",
+     "job": {"name": "render", "cmd": "python tools\\render.py --workers 4 --width 1600 --iter 1500", "cwd": "{workspace}", "priority": 5, "estimate": 12, "mem_mb": 400}},
+
+    {"name": "train", "title": "Train model (needs the GPU)",
+     "about": "Fits a forecasting model to the sales data (about 7 s). Needs the 'gpu' resource, which only one job may hold at a time.",
+     "requires": {"resources": {"gpu": 1}},
+     "job": {"name": "train-model", "cmd": "python tools\\train_model.py --epochs 300", "cwd": "{workspace}", "priority": 4, "estimate": 7, "needs": {"gpu": 1}}},
+
+    {"name": "tests", "title": "Run a test suite",
+     "about": "Runs the automated tests of the sample project in workspace\\sample_project (about 3 s).",
+     "job": {"name": "project-tests", "cmd": "python -m unittest discover -s tests -t .", "cwd": "{workspace}\\sample_project", "priority": 2, "estimate": 3}},
+
+    {"name": "backup", "title": "Back up the project (tar)",
+     "about": "Packs workspace\\sample_project into output\\sample_project-backup.tgz with the Windows tar tool. Needs 'disk': submitted while Compress web logs runs, it waits for it.",
+     "requires": {"resources": {"disk": 1}},
+     "job": {"name": "backup", "cmd": "tar -czf output/sample_project-backup.tgz sample_project", "cwd": "{workspace}", "priority": 4, "estimate": 1, "needs": {"disk": 1}}},
+
+    {"name": "compress", "title": "Compress web logs",
+     "about": "Gzips 100 MB of web-server logs into output\\archive-N (about 4 s). Holds the 'disk' resource while it works.",
+     "requires": {"resources": {"disk": 1}},
+     "job": {"name": "compress-logs", "cmd": "python tools\\compress_logs.py --copies 8", "cwd": "{workspace}", "priority": 4, "estimate": 4, "needs": {"disk": 1}}},
+
+    {"name": "checksum", "title": "Verify a file (certutil)",
+     "about": "Computes the SHA-256 checksum of data\\sales.csv with the Windows certutil tool (a short, urgent job).",
+     "job": {"name": "checksum", "cmd": "certutil -hashfile data\\sales.csv SHA256", "cwd": "{workspace}", "priority": 1, "estimate": 0.5}},
+
+    {"name": "upload", "title": "Upload results (fails once)",
+     "about": "Simulates uploading the results: the first attempt fails with a network error, the automatic retry succeeds.",
+     "job": {"name": "upload", "cmd": "python tools\\upload.py", "cwd": "{workspace}", "priority": 4, "estimate": 2, "retries": 2}},
+
+    {"name": "bigload", "title": "Load everything in memory (limit 150 MB)",
+     "about": "Keeps several full copies of the sales data in memory; with a 150 MB limit Batchmaster kills it.",
+     "job": {"name": "big-load", "cmd": "python tools\\sales_report.py --hold 6", "cwd": "{workspace}", "priority": 5, "estimate": 3, "mem_mb": 150}}
+  ]
+}

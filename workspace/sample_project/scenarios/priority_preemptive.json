@@ -1,0 +1,11 @@
+{
+  "name": "Preemptive priority (higher number = higher priority)",
+  "description": "Expected: avg CT 7.25, TAT 5.5, WT 2.5, RT 0.",
+  "scheduler": {"name": "priority", "preemptive": true, "high_is_better": true},
+  "processes": [
+    {"pid": "P1", "arrival": 0, "burst": 5, "priority": 1},
+    {"pid": "P2", "arrival": 1, "burst": 4, "priority": 2},
+    {"pid": "P3", "arrival": 2, "burst": 2, "priority": 3},
+    {"pid": "P4", "arrival": 4, "burst": 1, "priority": 4}
+  ]
+}

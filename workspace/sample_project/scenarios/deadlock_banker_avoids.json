@@ -1,0 +1,39 @@
+{
+  "name": "Same workload with Banker's algorithm (deadlock AVOIDED)",
+  "description": "Banker's algorithm holds back P2's first request because granting it would leave an unsafe state.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 1
+  },
+  "subsystems": {
+    "deadlock": {
+      "resources": {
+        "A": 1,
+        "B": 1
+      },
+      "mode": "banker",
+      "max": {
+        "P1": {
+          "A": 1,
+          "B": 1
+        },
+        "P2": {
+          "A": 1,
+          "B": 1
+        }
+      }
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "request A 1; cpu 1; request B 1; cpu 1; release_all"
+    },
+    {
+      "pid": "P2",
+      "arrival": 0,
+      "program": "request B 1; cpu 1; request A 1; cpu 1; release_all"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "name": "Contiguous allocation, worst-fit (30 jobs, 1000 bytes of memory)",
+  "description": "Identical workload for all three fit strategies; compare waiting and fragmentation with `compare`-style runs.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 2
+  },
+  "subsystems": {
+    "memory": {
+      "mode": "contiguous",
+      "size": 1000,
+      "fit": "worst"
+    }
+  },
+  "processes": [
+    {
+      "pid": "J01",
+      "arrival": 3,
+      "program": "malloc 400; cpu 10; mfree"
+    },
+    {
+      "pid": "J02",
+      "arrival": 68,
+      "program": "malloc 100; cpu 5; mfree"
+    },
+    {
+      "pid": "J03",
+      "arrival": 28,
+      "program": "malloc 300; cpu 7; mfree"
+    },
+    {
+      "pid": "J04",
+      "arrival": 24,
+      "program": "malloc 40; cpu 36; mfree"
+    },
+    {
+      "pid": "J05",
+      "arrival": 49,
+      "program": "malloc 300; cpu 28; mfree"
+    },
+    {
+      "pid": "J06",
+      "arrival": 22,
+      "program": "malloc 100; cpu 7; mfree"
+    },
+    {
+      "pid": "J07",
+      "arrival": 24,
+      "program": "malloc 70; cpu 42; mfree"
+    },
+    {
+      "pid": "J08",
+      "arrival": 56,
+      "program": "malloc 300; cpu 30; mfree"
+    },
+    {
+      "pid": "J09",
+      "arrival": 69,
+      "program": "malloc 100; cpu 7; mfree"
+    },
+    {
+      "pid": "J10",
+      "arrival": 50,
+      "program": "malloc 220; cpu 31; mfree"
+    },
+    {
+      "pid": "J11",
+      "arrival": 6,
+      "program": "malloc 70; cpu 35; mfree"
+    },
+    {
+      "pid": "J12",
+      "arrival": 71,
+      "program": "malloc 300; cpu 32; mfree"
+    },
+    {
+      "pid": "J13",
+      "arrival": 21,
+      "program": "malloc 70; cpu 12; mfree"
+    },
+    {
+      "pid": "J14",
+      "arrival": 75,
+      "program": "malloc 300; cpu 29; mfree"
+    },
+    {
+      "pid": "J15",
+      "arrival": 69,
+      "program": "malloc 40; cpu 46; mfree"
+    },
+    {
+      "pid": "J16",
+      "arrival": 27,
+      "program": "malloc 300; cpu 34; mfree"
+    },
+    {
+      "pid": "J17",
+      "arrival": 70,
+      "program": "malloc 100; cpu 19; mfree"
+    },
+    {
+      "pid": "J18",
+      "arrival": 65,
+      "program": "malloc 70; cpu 48; mfree"
+    },
+    {
+      "pid": "J19",
+      "arrival": 39,
+      "program": "malloc 150; cpu 9; mfree"
+    },
+    {
+      "pid": "J20",
+      "arrival": 18,
+      "program": "malloc 150; cpu 49; mfree"
+    },
+    {
+      "pid": "J21",
+      "arrival": 48,
+      "program": "malloc 70; cpu 16; mfree"
+    },
+    {
+      "pid": "J22",
+      "arrival": 44,
+      "program": "malloc 220; cpu 34; mfree"
+    },
+    {
+      "pid": "J23",
+      "arrival": 60,
+      "program": "malloc 150; cpu 42; mfree"
+    },
+    {
+      "pid": "J24",
+      "arrival": 75,
+      "program": "malloc 220; cpu 26; mfree"
+    },
+    {
+      "pid": "J25",
+      "arrival": 38,
+      "program": "malloc 150; cpu 42; mfree"
+    },
+    {
+      "pid": "J26",
+      "arrival": 47,
+      "program": "malloc 400; cpu 29; mfree"
+    },
+    {
+      "pid": "J27",
+      "arrival": 34,
+      "program": "malloc 300; cpu 26; mfree"
+    },
+    {
+      "pid": "J28",
+      "arrival": 47,
+      "program": "malloc 150; cpu 16; mfree"
+    },
+    {
+      "pid": "J29",
+      "arrival": 57,
+      "program": "malloc 400; cpu 41; mfree"
+    },
+    {
+      "pid": "J30",
+      "arrival": 70,
+      "program": "malloc 100; cpu 15; mfree"
+    }
+  ]
+}

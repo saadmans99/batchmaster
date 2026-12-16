@@ -1,0 +1,34 @@
+{
+  "name": "Two processes switching: TLB flush vs address-space IDs",
+  "description": "Without ASIDs every process switch flushes the TLB (watch the flush counter). Set tlb.asid = true to keep entries.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 1
+  },
+  "subsystems": {
+    "memory": {
+      "mode": "paging",
+      "size": 4096,
+      "page_size": 256,
+      "tlb": {
+        "size": 8,
+        "policy": "lru",
+        "asid": false
+      },
+      "mem_ns": 100,
+      "tlb_ns": 20
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "malloc 600; access 0 ; access 260 ; access 0 ; access 260 ; access 0 ; access 260 ; access 0 ; access 260"
+    },
+    {
+      "pid": "P2",
+      "arrival": 0,
+      "program": "malloc 600; access 0 ; access 260 ; access 0 ; access 260 ; access 0 ; access 260 ; access 0 ; access 260"
+    }
+  ]
+}

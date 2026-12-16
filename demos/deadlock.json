@@ -1,0 +1,106 @@
+{
+  "about": "Three jobs that each take one resource and then need the next one: db -> gpu -> license -> db. Deadlock mode none: a real circular wait. avoid: Banker's algorithm holds one job back. detect: the cycle is found and a victim is rolled back.",
+  "requires": {
+    "slots": 3,
+    "resources": {
+      "db": 1,
+      "gpu": 1,
+      "license": 1
+    }
+  },
+  "jobs": [
+    {
+      "name": "etl",
+      "stages": [
+        {
+          "cmd": [
+            "{python}",
+            "{here}/work.py",
+            "--cpu",
+            "1.5",
+            "--label",
+            "etl-extract"
+          ],
+          "acquire": {
+            "db": 1
+          }
+        },
+        {
+          "cmd": [
+            "{python}",
+            "{here}/work.py",
+            "--cpu",
+            "1",
+            "--label",
+            "etl-load"
+          ],
+          "acquire": {
+            "gpu": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "train",
+      "stages": [
+        {
+          "cmd": [
+            "{python}",
+            "{here}/work.py",
+            "--cpu",
+            "1.5",
+            "--label",
+            "train-fit"
+          ],
+          "acquire": {
+            "gpu": 1
+          }
+        },
+        {
+          "cmd": [
+            "{python}",
+            "{here}/work.py",
+            "--cpu",
+            "1",
+            "--label",
+            "train-export"
+          ],
+          "acquire": {
+            "license": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "render",
+      "stages": [
+        {
+          "cmd": [
+            "{python}",
+            "{here}/work.py",
+            "--cpu",
+            "1.5",
+            "--label",
+            "render-frames"
+          ],
+          "acquire": {
+            "license": 1
+          }
+        },
+        {
+          "cmd": [
+            "{python}",
+            "{here}/work.py",
+            "--cpu",
+            "1",
+            "--label",
+            "render-save"
+          ],
+          "acquire": {
+            "db": 1
+          }
+        }
+      ]
+    }
+  ]
+}

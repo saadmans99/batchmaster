@@ -1,0 +1,40 @@
+{
+  "name": "Readers-writers, writer preference (second problem)",
+  "description": "Once a writer is waiting, new readers queue behind it: the writer finishes early, later readers wait.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 2
+  },
+  "subsystems": {
+    "sync": {
+      "rwlock": "writer_pref"
+    }
+  },
+  "processes": [
+    {
+      "pid": "R1",
+      "arrival": 0,
+      "program": "rlock db; cpu 4; runlock db"
+    },
+    {
+      "pid": "R2",
+      "arrival": 2,
+      "program": "rlock db; cpu 4; runlock db"
+    },
+    {
+      "pid": "R3",
+      "arrival": 4,
+      "program": "rlock db; cpu 4; runlock db"
+    },
+    {
+      "pid": "R4",
+      "arrival": 6,
+      "program": "rlock db; cpu 4; runlock db"
+    },
+    {
+      "pid": "W",
+      "arrival": 1,
+      "program": "wlock db; cpu 3; wunlock db"
+    }
+  ]
+}

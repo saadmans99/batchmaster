@@ -1,0 +1,20 @@
+{
+  "name": "Dirty pages: write loop over 5 pages with 3 frames",
+  "description": "Evicting a modified page costs an extra write-back to disk.",
+  "scheduler": "fcfs",
+  "subsystems": {
+    "vm": {
+      "size": 768,
+      "page_size": 256,
+      "fault_ticks": 8,
+      "replacement": "lru"
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "malloc 1536; access 0 w; access 256 w; access 512 w; access 768 w; access 1024 w; access 0 w; access 256 w; access 512 w; access 768 w; access 1024 w; access 0 w; access 256 w; access 512 w; access 768 w; access 1024 w; access 0 w; access 256 w; access 512 w; access 768 w; access 1024 w; access 0 w; access 256 w; access 512 w; access 768 w; access 1024 w"
+    }
+  ]
+}

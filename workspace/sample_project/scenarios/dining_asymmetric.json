@@ -1,0 +1,51 @@
+{
+  "name": "Dining philosophers fixed: the last philosopher picks up the right fork first",
+  "description": "Breaking the circular wait prevents deadlock.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 1
+  },
+  "subsystems": {
+    "sync": {
+      "semaphores": {
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1
+      }
+    }
+  },
+  "processes": [
+    {
+      "pid": "Ph0",
+      "arrival": 0,
+      "program": "cpu 1; wait f0; wait f1; cpu 2; signal f0; signal f1",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph1",
+      "arrival": 0,
+      "program": "cpu 1; wait f1; wait f2; cpu 2; signal f1; signal f2",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph2",
+      "arrival": 0,
+      "program": "cpu 1; wait f2; wait f3; cpu 2; signal f2; signal f3",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph3",
+      "arrival": 0,
+      "program": "cpu 1; wait f3; wait f4; cpu 2; signal f3; signal f4",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph4",
+      "arrival": 0,
+      "program": "cpu 1; wait f0; wait f4; cpu 2; signal f0; signal f4",
+      "repeat": 2
+    }
+  ]
+}

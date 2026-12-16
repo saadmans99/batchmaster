@@ -1,0 +1,35 @@
+{
+  "name": "Bounded buffer with a monitor and condition variables",
+  "description": "Same problem solved with enter/leave, cwait (re-tests its condition) and csignal.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 6
+  },
+  "subsystems": {
+    "sync": {
+      "variables": {
+        "items": 0
+      },
+      "limits": {
+        "items": [
+          0,
+          3
+        ]
+      }
+    }
+  },
+  "processes": [
+    {
+      "pid": "Producer",
+      "arrival": 0,
+      "program": "enter m; cwait notfull m items < 3; csin buf; load items; add 1; store items; csout buf; csignal notempty; leave m",
+      "repeat": 8
+    },
+    {
+      "pid": "Consumer",
+      "arrival": 0,
+      "program": "enter m; cwait notempty m items > 0; csin buf; load items; add -1; store items; csout buf; csignal notfull; leave m; cpu 8",
+      "repeat": 8
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Segmentation: code, data and stack segments",
+  "description": "Each process builds a segment table; (segment, offset) addresses are checked against the limit.",
+  "scheduler": "fcfs",
+  "subsystems": {
+    "memory": {
+      "mode": "segmentation",
+      "size": 2000,
+      "fit": "best"
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "malloc code 400; malloc data 250; malloc stack 100; access code 10; access data 249; access stack 99; access data 250"
+    },
+    {
+      "pid": "P2",
+      "arrival": 0,
+      "program": "malloc code 300; malloc stack 80; access code 0; access stack 79"
+    }
+  ]
+}

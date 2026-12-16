@@ -1,0 +1,83 @@
+{
+  "about": "Six CPU-bound jobs arriving together: two long, one medium, three short, with priorities and estimates. Run it under different policies and compare the waiting times.",
+  "jobs": [
+    {
+      "name": "video-encode",
+      "priority": 5,
+      "estimate": 6,
+      "cmd": [
+        "{python}",
+        "{here}/work.py",
+        "--cpu",
+        "6",
+        "--label",
+        "video-encode"
+      ]
+    },
+    {
+      "name": "backup",
+      "priority": 5,
+      "estimate": 4,
+      "cmd": [
+        "{python}",
+        "{here}/work.py",
+        "--cpu",
+        "4",
+        "--label",
+        "backup"
+      ]
+    },
+    {
+      "name": "report",
+      "priority": 3,
+      "estimate": 2.5,
+      "cmd": [
+        "{python}",
+        "{here}/work.py",
+        "--cpu",
+        "2.5",
+        "--label",
+        "report"
+      ]
+    },
+    {
+      "name": "unit-tests",
+      "priority": 2,
+      "estimate": 1,
+      "cmd": [
+        "{python}",
+        "{here}/work.py",
+        "--cpu",
+        "1",
+        "--label",
+        "unit-tests"
+      ]
+    },
+    {
+      "name": "thumbnail",
+      "priority": 4,
+      "estimate": 0.8,
+      "cmd": [
+        "{python}",
+        "{here}/work.py",
+        "--cpu",
+        "0.8",
+        "--label",
+        "thumbnail"
+      ]
+    },
+    {
+      "name": "lint",
+      "priority": 1,
+      "estimate": 0.5,
+      "cmd": [
+        "{python}",
+        "{here}/work.py",
+        "--cpu",
+        "0.5",
+        "--label",
+        "lint"
+      ]
+    }
+  ]
+}

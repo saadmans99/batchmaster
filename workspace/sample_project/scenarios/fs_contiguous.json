@@ -1,0 +1,32 @@
+{
+  "name": "File system, contiguous allocation: a 20-block file, then random and sequential reads, then an append",
+  "description": "Same operations for every method; compare the number of disk accesses and the time it takes.",
+  "scheduler": "fcfs",
+  "subsystems": {
+    "fs": {
+      "blocks": 256,
+      "block_size": 512,
+      "method": "contiguous",
+      "preload": [
+        {
+          "op": "mkdir",
+          "path": "/data"
+        }
+      ]
+    },
+    "disk": {
+      "cylinders": 64,
+      "policy": "fcfs",
+      "head": 0,
+      "seek_div": 4,
+      "transfer": 1
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "fcreate /data/big 10240; fread /data/big 19; fread /data/big; fappend /data/big 2048; fread /data/big 0; fread /data/big 5"
+    }
+  ]
+}

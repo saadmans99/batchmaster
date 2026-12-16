@@ -1,0 +1,32 @@
+{
+  "name": "Internal fragmentation: the last page is never full",
+  "description": "Three processes ask for 100, 1000 and 1500 bytes with 512-byte pages and waste the rest of the last page each.",
+  "scheduler": "fcfs",
+  "subsystems": {
+    "memory": {
+      "mode": "paging",
+      "size": 8192,
+      "page_size": 512,
+      "tlb": {
+        "size": 4
+      }
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "malloc 100; access 50"
+    },
+    {
+      "pid": "P2",
+      "arrival": 0,
+      "program": "malloc 1000; access 999"
+    },
+    {
+      "pid": "P3",
+      "arrival": 0,
+      "program": "malloc 1500; access 1499"
+    }
+  ]
+}

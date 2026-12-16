@@ -1,0 +1,51 @@
+{
+  "name": "Dining philosophers with resources: left then right fork (DEADLOCK)",
+  "description": "Same circular wait as stage 2, now analysed as a resource-allocation graph.",
+  "scheduler": {
+    "name": "rr",
+    "quantum": 1
+  },
+  "subsystems": {
+    "deadlock": {
+      "resources": {
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1
+      }
+    }
+  },
+  "processes": [
+    {
+      "pid": "Ph0",
+      "arrival": 0,
+      "program": "cpu 1; request f0 1; request f1 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph1",
+      "arrival": 0,
+      "program": "cpu 1; request f1 1; request f2 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph2",
+      "arrival": 0,
+      "program": "cpu 1; request f2 1; request f3 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph3",
+      "arrival": 0,
+      "program": "cpu 1; request f3 1; request f4 1; cpu 2; release_all",
+      "repeat": 2
+    },
+    {
+      "pid": "Ph4",
+      "arrival": 0,
+      "program": "cpu 1; request f4 1; request f0 1; cpu 2; release_all",
+      "repeat": 2
+    }
+  ]
+}

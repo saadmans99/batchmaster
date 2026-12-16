@@ -1,0 +1,19 @@
+{
+  "name": "Fragmented disk, contiguous allocation: create a 20-block file after deleting every other file",
+  "description": "Twelve 10-block files fill the disk, five alternate ones are deleted (50 blocks free in 10-block holes), then a 20-block file is requested.",
+  "scheduler": "fcfs",
+  "subsystems": {
+    "fs": {
+      "blocks": 128,
+      "block_size": 512,
+      "method": "contiguous"
+    }
+  },
+  "processes": [
+    {
+      "pid": "P1",
+      "arrival": 0,
+      "program": "fcreate /f01 5120; fcreate /f02 5120; fcreate /f03 5120; fcreate /f04 5120; fcreate /f05 5120; fcreate /f06 5120; fcreate /f07 5120; fcreate /f08 5120; fcreate /f09 5120; fcreate /f10 5120; fcreate /f11 5120; fcreate /f12 5120; fdelete /f02; fdelete /f04; fdelete /f06; fdelete /f08; fdelete /f10; fcreate /big 10240"
+    }
+  ]
+}
